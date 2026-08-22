@@ -1,2 +1,2 @@
-local palette = require("harsh-themes.palettes.velvet")
-require("harsh-themes.core").setup(palette)
+local palette = require("omnitheme.palettes.velvet")
+require("omnitheme.core").setup(palette)

@@ -1,2 +1,2 @@
-local palette = require("harsh-themes.palettes.frost")
-require("harsh-themes.core").setup(palette)
+local palette = require("omnitheme.palettes.frost")
+require("omnitheme.core").setup(palette)

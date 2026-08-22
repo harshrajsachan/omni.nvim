@@ -1,2 +1,2 @@
-local palette = require("harsh-themes.palettes.moss")
-require("harsh-themes.core").setup(palette)
+local palette = require("omnitheme.palettes.moss")
+require("omnitheme.core").setup(palette)

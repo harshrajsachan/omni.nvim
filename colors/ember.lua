@@ -1,2 +1,2 @@
-local palette = require("harsh-themes.palettes.ember")
-require("harsh-themes.core").setup(palette)
+local palette = require("omnitheme.palettes.ember")
+require("omnitheme.core").setup(palette)
