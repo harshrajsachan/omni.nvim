@@ -141,7 +141,7 @@ Enable transparency before loading your chosen flavour:
 
 ```lua
 vim.g.omnitheme_transparent = true
-vim.cmd("colorscheme frost")
+vim.cmd("colorscheme flavour")
 ```
 
 You can use transparency with any flavour:
@@ -151,36 +151,11 @@ vim.g.omnitheme_transparent = true
 vim.cmd("colorscheme blackout")
 ```
 
-```lua
-vim.g.omnitheme_transparent = true
-vim.cmd("colorscheme moss")
-```
-
-```lua
-vim.g.omnitheme_transparent = true
-vim.cmd("colorscheme dusk")
-```
-
-```lua
-vim.g.omnitheme_transparent = true
-vim.cmd("colorscheme blossom")
-```
-
-```lua
-vim.g.omnitheme_transparent = true
-vim.cmd("colorscheme ember")
-```
-
-```lua
-vim.g.omnitheme_transparent = true
-vim.cmd("colorscheme velvet")
-```
-
 Disable transparency by setting it to `false` before loading the flavour:
 
 ```lua
 vim.g.omnitheme_transparent = false
-vim.cmd("colorscheme frost")
+vim.cmd("colorscheme blackout")
 ```
 
 ## Selecting Flavours
