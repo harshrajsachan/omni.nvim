@@ -1,60 +1,86 @@
 return {
-	name = "valvet",
+	name = "velvet",
 
+	-- ============================================================================
 	-- Backgrounds
-	bg = "#000000",
-	bg1 = "#313244",
-	bg2 = "#45475A",
-	bg3 = "#585B70",
-	bg4 = "#6C7086",
+	-- ============================================================================
 
+	bg = "#1e1e2e", -- Base
+	bg1 = "#181825", -- Mantle
+	bg2 = "#313244", -- Surface 0
+	bg3 = "#45475a", -- Surface 1
+	bg4 = "#585b70", -- Surface 2
+
+	-- ============================================================================
 	-- Foreground
-	fg = "#CDD6F4",
-	fg1 = "#F5E0E6",
-	fg2 = "#FFFFFF",
-	muted = "#BAC2DE",
-	dim = "#9399B2",
-	faint = "#6C7086",
+	-- ============================================================================
 
+	fg = "#cdd6f4", -- Text
+	fg1 = "#f5e0dc", -- Rosewater
+	fg2 = "#f5c2e7", -- Pink
+
+	muted = "#bac2de", -- Subtext 1
+	dim = "#7f849c", -- Overlay 1
+	faint = "#6c7086", -- Overlay 0
+
+	-- ============================================================================
 	-- Borders / UI
-	border = "#45475A",
-	border2 = "#585B70",
+	-- ============================================================================
 
+	border = "#45475a", -- Surface 1
+	border2 = "#585b70", -- Surface 2
+
+	-- ============================================================================
 	-- Mode cursors
-	cursor = "#CBA6F7",
-	cursor_normal = "#CBA6F7",
-	cursor_insert = "#A6E3A1",
-	cursor_visual = "#F5C2E7",
-	cursor_replace = "#F38BA8",
-	cursor_command = "#89B4FA",
+	-- ============================================================================
 
+	cursor = "#cba6f7",
+
+	cursor_normal = "#cba6f7", -- Mauve
+	cursor_insert = "#a6e3a1", -- Green
+	cursor_visual = "#f5c2e7", -- Pink
+	cursor_replace = "#f38ba8", -- Red
+	cursor_command = "#89b4fa", -- Blue
+
+	-- ============================================================================
 	-- Accent
-	accent = "#CBA6F7",
-	accent1 = "#A6E3A1",
-	accent2 = "#89B4FA",
+	-- ============================================================================
 
+	accent = "#cba6f7", -- Mauve
+	accent1 = "#a6e3a1", -- Green
+	accent2 = "#89b4fa", -- Blue
+
+	-- ============================================================================
 	-- Syntax
-	keyword = "#CBA6F7",
-	type = "#F9E2AF",
-	func = "#89B4FA",
-	variable = "#CDD6F4",
-	parameter = "#BAC2DE",
-	constant = "#F5C2E7",
-	string = "#A6E3A1",
-	number = "#FAB387",
-	boolean = "#FAB387",
-	operator = "#89DCEB",
-	punctuation = "#9399B2",
-	special = "#94E2D5",
+	-- ============================================================================
 
+	keyword = "#cba6f7", -- Mauve
+	type = "#f9e2af", -- Yellow
+	func = "#89b4fa", -- Blue
+	variable = "#cdd6f4", -- Text
+	parameter = "#bac2de", -- Subtext 1
+	constant = "#f5c2e7", -- Pink
+	string = "#a6e3a1", -- Green
+	number = "#fab387", -- Peach
+	boolean = "#fab387", -- Peach
+	operator = "#89dceb", -- Sky
+	punctuation = "#9399b2", -- Overlay 2
+	special = "#94e2d5", -- Teal
+
+	-- ============================================================================
 	-- Diagnostics
-	error = "#F38BA8",
-	warning = "#F9E2AF",
-	info = "#89B4FA",
-	hint = "#A6E3A1",
+	-- ============================================================================
 
+	error = "#f38ba8", -- Red
+	warning = "#f9e2af", -- Yellow
+	info = "#89b4fa", -- Blue
+	hint = "#a6e3a1", -- Green
+
+	-- ============================================================================
 	-- Git
-	git_add = "#A6E3A1",
-	git_change = "#F9E2AF",
-	git_delete = "#F38BA8",
+	-- ============================================================================
+
+	git_add = "#a6e3a1", -- Green
+	git_change = "#f9e2af", -- Yellow
+	git_delete = "#f38ba8", -- Red
 }

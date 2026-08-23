@@ -9,32 +9,39 @@ function M.setup(palette)
 	local set = vim.api.nvim_set_hl
 
 	-- ============================================================================
+	-- Transparency
+	-- ============================================================================
+
+	local transparent = vim.g.omnitheme_transparent == true
+	local background = transparent and "NONE" or palette.bg
+
+	-- ============================================================================
 	-- UI
 	-- ============================================================================
 
 	set(0, "Normal", {
 		fg = palette.fg,
-		bg = palette.bg,
+		bg = background,
 	})
 
 	set(0, "NormalNC", {
 		fg = palette.fg,
-		bg = palette.bg,
+		bg = background,
 	})
 
 	set(0, "NormalFloat", {
 		fg = palette.fg,
-		bg = palette.bg,
+		bg = background,
 	})
 
 	set(0, "FloatBorder", {
 		fg = palette.border2,
-		bg = palette.bg,
+		bg = background,
 	})
 
 	set(0, "FloatTitle", {
 		fg = palette.accent,
-		bg = palette.bg,
+		bg = background,
 		bold = true,
 	})
 
@@ -51,12 +58,12 @@ function M.setup(palette)
 
 	set_cursor(palette.cursor_normal)
 
-	vim.api.nvim_create_augroup("HarshThemesCursor", {
+	vim.api.nvim_create_augroup("OmniThemeCursor", {
 		clear = true,
 	})
 
 	vim.api.nvim_create_autocmd("ModeChanged", {
-		group = "HarshThemesCursor",
+		group = "OmniThemeCursor",
 		callback = function()
 			local mode = vim.api.nvim_get_mode().mode
 
@@ -107,12 +114,12 @@ function M.setup(palette)
 
 	set(0, "SignColumn", {
 		fg = palette.dim,
-		bg = palette.bg,
+		bg = background,
 	})
 
 	set(0, "FoldColumn", {
 		fg = palette.dim,
-		bg = palette.bg,
+		bg = background,
 	})
 
 	set(0, "Folded", {
@@ -144,7 +151,7 @@ function M.setup(palette)
 	})
 
 	set(0, "TabLineFill", {
-		bg = palette.bg,
+		bg = background,
 	})
 
 	set(0, "TabLineSel", {

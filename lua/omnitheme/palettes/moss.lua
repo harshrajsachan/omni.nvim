@@ -2,11 +2,11 @@ return {
 	name = "moss",
 
 	-- Backgrounds
-	bg = "#000000",
-	bg1 = "#343F44",
-	bg2 = "#3D484D",
-	bg3 = "#475258",
-	bg4 = "#859289",
+	bg = "#0C1415",
+	bg1 = "#101B19",
+	bg2 = "#15231F",
+	bg3 = "#1B2C26",
+	bg4 = "#294039",
 
 	-- Foreground
 	fg = "#D3C6AA",
