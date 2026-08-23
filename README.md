@@ -11,51 +11,94 @@
 <details>
 <summary>Blackout</summary>
 
+### Normal
+
 <img src="assets/blackout.png" alt="Blackout" />
+
+### Transparent
+
+<img src="assets/blackout-transparent.png" alt="Blackout Transparent" />
 
 </details>
 
 <details>
 <summary>Moss</summary>
 
+### Normal
+
 <img src="assets/moss.png" alt="Moss" />
+
+### Transparent
+
+<img src="assets/moss-transparent.png" alt="Moss Transparent" />
 
 </details>
 
 <details>
 <summary>Dusk</summary>
 
+### Normal
+
 <img src="assets/dusk.png" alt="Dusk" />
+
+### Transparent
+
+<img src="assets/dusk-transparent.png" alt="Dusk Transparent" />
 
 </details>
 
 <details>
 <summary>Frost</summary>
 
+### Normal
+
 <img src="assets/frost.png" alt="Frost" />
+
+### Transparent
+
+<img src="assets/frost-transparent.png" alt="Frost Transparent" />
 
 </details>
 
 <details>
 <summary>Blossom</summary>
 
+### Normal
+
 <img src="assets/blossom.png" alt="Blossom" />
+
+### Transparent
+
+<img src="assets/blossom-transparent.png" alt="Blossom Transparent" />
 
 </details>
 
 <details>
 <summary>Ember</summary>
 
+### Normal
+
 <img src="assets/ember.png" alt="Ember" />
+
+### Transparent
+
+<img src="assets/ember-transparent.png" alt="Ember Transparent" />
 
 </details>
 
 <details>
 <summary>Velvet</summary>
 
+### Normal
+
 <img src="assets/velvet.png" alt="Velvet" />
 
+### Transparent
+
+<img src="assets/velvet-transparent.png" alt="Velvet Transparent" />
+
 </details>
+
 ## Installation
 
 Using [lazy.nvim:](https://github.com/folke/lazy.nvim)
@@ -191,5 +234,3 @@ vim.cmd("colorscheme blackout")
 ## Language support
 
 Most languages have sensible defaults thanks to Neovim's built-in syntax and Tree-sitter support, so OmniTheme does not add language-specific highlighting.
-i want to only give one image remove transparent one
-this was my original and i want same just rmeove the dual png i want to keep only one
