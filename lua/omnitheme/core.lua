@@ -13,8 +13,7 @@ function M.setup(palette)
 	-- ============================================================================
 
 	local transparent = vim.g.omnitheme_transparent == true
-	local background = transparent and "NONE" or palette.bg
-
+	local background = transparent and "#000000" or palette.bg
 	-- ============================================================================
 	-- UI
 	-- ============================================================================
