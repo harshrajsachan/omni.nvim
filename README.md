@@ -1,199 +1,147 @@
 <div align="center">
-  <h1>OmniTheme</h1>
-  <p>One theme. Seven flavours.</p>
+  <h1>Omni</h1>
+  <p>One theme. Thirty flavours.</p>
   <p>A collection of carefully crafted colorschemes for <a href="https://github.com/neovim/neovim">Neovim</a>, written in Lua.</p>
 </div>
 
-<img src="assets/hero.png" width="1509" height="1186" alt="OmniTheme" />
+<img src="assets/hero.png" width="1509" height="1186" alt="Omni" />
 
-## Flavour Previews
-
-<details>
-<summary>Blackout</summary>
-
-### Normal
-
-<img src="assets/blackout.png" alt="Blackout" />
-
-### Transparent
-
-<img src="assets/blackout-transparent.png" alt="Blackout Transparent" />
-
-</details>
+## Screenshots
 
 <details>
-<summary>Moss</summary>
+<summary>View theme previews</summary>
 
-### Normal
-
-<img src="assets/moss.png" alt="Moss" />
-
-### Transparent
-
-<img src="assets/moss-transparent.png" alt="Moss Transparent" />
-
-</details>
-
-<details>
-<summary>Dusk</summary>
-
-### Normal
-
-<img src="assets/dusk.png" alt="Dusk" />
-
-### Transparent
-
-<img src="assets/dusk-transparent.png" alt="Dusk Transparent" />
-
-</details>
-
-<details>
-<summary>Frost</summary>
-
-### Normal
-
-<img src="assets/frost.png" alt="Frost" />
-
-### Transparent
-
-<img src="assets/frost-transparent.png" alt="Frost Transparent" />
-
-</details>
-
-<details>
-<summary>Blossom</summary>
-
-### Normal
-
-<img src="assets/blossom.png" alt="Blossom" />
-
-### Transparent
-
-<img src="assets/blossom-transparent.png" alt="Blossom Transparent" />
-
-</details>
-
-<details>
-<summary>Ember</summary>
-
-### Normal
-
-<img src="assets/ember.png" alt="Ember" />
-
-### Transparent
-
-<img src="assets/ember-transparent.png" alt="Ember Transparent" />
-
-</details>
-
-<details>
-<summary>Velvet</summary>
-
-### Normal
-
-<img src="assets/velvet.png" alt="Velvet" />
-
-### Transparent
-
-<img src="assets/velvet-transparent.png" alt="Velvet Transparent" />
+| Theme    |          Dark Preview          |            Light Preview            |
+| :------- | :----------------------------: | :---------------------------------: |
+| Arctic   |  [Preview](assets/arctic.png)  | [Preview](assets/arctic-light.png)  |
+| Ash      |   [Preview](assets/ash.png)    |   [Preview](assets/ash-light.png)   |
+| Blackout | [Preview](assets/blackout.png) |   [Preview](assets/whiteout.png)    |
+| Copper   |  [Preview](assets/copper.png)  | [Preview](assets/copper-light.png)  |
+| Crimson  | [Preview](assets/crimson.png)  | [Preview](assets/crimson-light.png) |
+| Dusk     |   [Preview](assets/dusk.png)   |  [Preview](assets/dusk-light.png)   |
+| Ember    |  [Preview](assets/ember.png)   |  [Preview](assets/ember-light.png)  |
+| Frost    |  [Preview](assets/frost.png)   |  [Preview](assets/frost-light.png)  |
+| Jade     |   [Preview](assets/jade.png)   |  [Preview](assets/jade-light.png)   |
+| Moss     |   [Preview](assets/moss.png)   |  [Preview](assets/moss-light.png)   |
+| Ocean    |  [Preview](assets/ocean.png)   |  [Preview](assets/ocean-light.png)  |
+| Rose     |   [Preview](assets/rose.png)   |  [Preview](assets/rose-light.png)   |
+| Sakura   |  [Preview](assets/sakura.png)  | [Preview](assets/sakura-light.png)  |
+| Velvet   |  [Preview](assets/velvet.png)  | [Preview](assets/velvet-light.png)  |
+| Void     |   [Preview](assets/void.png)   |  [Preview](assets/void-light.png)   |
 
 </details>
 
 ## Installation
 
-Using [lazy.nvim:](https://github.com/folke/lazy.nvim)
+Using [lazy.nvim](https://github.com/folke/lazy.nvim):
 
 ```lua
 {
   "harshrajsachan/omni.nvim",
-  lazy = false, -- load during startup if OmniTheme is your main colorscheme
-  priority = 1000, -- load before other start plugins
+  lazy = false,
+  priority = 1000,
 
   config = function()
-    -- Optional: access OmniTheme's Lua API
-    -- local omnitheme = require("omnitheme")
-
-    -- Optional: enable a transparent background.
-    -- Must be set before loading the colorscheme.
-    -- vim.g.omnitheme_transparent = true
-
-    -- Choose your flavour.
-    vim.cmd("colorscheme blackout")
+    vim.cmd("colorscheme omni-blackout")
   end,
 }
 ```
 
-Using [vim.pack:](https://neovim.io/doc/user/pack.html#vim.pack)
+Using [vim.pack](https://neovim.io/doc/user/pack.html#vim.pack):
 
 ```lua
 vim.pack.add({
   "https://github.com/harshrajsachan/omni.nvim",
 })
 
-vim.cmd("colorscheme blackout")
+vim.cmd("colorscheme omni-blackout")
 ```
 
-Blackout is the default OmniTheme flavour.
+Blackout is the default Omni flavour.
 
-## Transparent Theme
+## Setup
 
-Enable transparency before loading your chosen flavour:
+Omni requires no setup function.
+
+```lua
+vim.cmd("colorscheme omni-blackout")
+```
+
+## Theme Switching
+
+Use any theme directly with `:colorscheme`:
+
+```vim
+:colorscheme omni-ocean
+```
+
+Light variants use the `-light` suffix:
+
+```vim
+:colorscheme omni-ocean-light
+```
+
+Switch themes at any time without restarting Neovim.
+
+## Transparency
+
+Transparency is controlled globally through:
 
 ```lua
 vim.g.omnitheme_transparent = true
-vim.cmd("colorscheme flavour")
 ```
 
-You can use transparency with any flavour:
+It must be set **before** loading the colorscheme.
 
 ```lua
 vim.g.omnitheme_transparent = true
-vim.cmd("colorscheme blackout")
+vim.cmd("colorscheme omni-blackout")
 ```
 
-Disable transparency by setting it to `false` before loading the flavour:
+The setting works with every Omni flavour.
+To disable transparency:
 
 ```lua
 vim.g.omnitheme_transparent = false
-vim.cmd("colorscheme blackout")
+vim.cmd("colorscheme omni-blackout")
 ```
 
-## Selecting Flavours
+### Transparent Configuration
 
-Use any flavour directly with `:colorscheme`:
-
-```vim
-colorscheme blackout
-colorscheme moss
-colorscheme dusk
-colorscheme frost
-colorscheme blossom
-colorscheme ember
-colorscheme velvet
-```
-
-You can switch between flavours at any time:
-
-```vim
-:colorscheme frost
-```
-
-## Default Configuration
-
-OmniTheme requires no setup function.
+For a transparent default theme:
 
 ```lua
-vim.cmd("colorscheme blackout")
+{
+  "harshrajsachan/omni.nvim",
+  lazy = false,
+  priority = 1000,
+
+  config = function()
+    vim.g.omnitheme_transparent = true
+    vim.cmd("colorscheme omni-blackout")
+  end,
+}
 ```
 
-To use a transparent default:
+### Theme Switching with Transparency
+
+Transparency remains enabled when switching between Omni themes:
+
+```vim
+:colorscheme omni-arctic
+:colorscheme omni-ocean
+```
+
+To return to an opaque background, disable the option and reload the theme:
 
 ```lua
-vim.g.omnitheme_transparent = true
-vim.cmd("colorscheme blackout")
+vim.g.omnitheme_transparent = false
+vim.cmd("colorscheme omni-ocean")
 ```
 
-## Supported Plugins
+## Plugin Integrations
+
+Omni provides dedicated highlight groups for commonly used Neovim plugins:
 
 - [blink.cmp](https://github.com/saghen/blink.cmp)
 - [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim)
@@ -206,6 +154,31 @@ vim.cmd("colorscheme blackout")
 - [neo-tree.nvim](https://github.com/nvim-neo-tree/neo-tree.nvim)
 - [leetcode.nvim](https://github.com/kawre/leetcode.nvim)
 
-## Language support
+Plugin highlight groups follow the active Omni palette and are compatible with the transparency setting.
 
-Most languages have sensible defaults thanks to Neovim's built-in syntax and Tree-sitter support, so OmniTheme does not add language-specific highlighting.
+## Language Support
+
+Most languages have sensible defaults through Neovim's built-in syntax and Tree-sitter support.
+Omni does not add language-specific highlighting. Instead, it provides semantic highlighting for common constructs such as:
+
+- Keywords
+- Functions
+- Types
+- Variables
+- Parameters
+- Properties
+- Constants
+- Strings
+- Numbers
+- Booleans
+- Operators
+- Punctuation
+- Diagnostics
+
+## Credits
+
+Omni is inspired by the work and ideas of the Neovim colorscheme community.
+
+- [Catppuccin](https://github.com/catppuccin/catppuccin) — inspiration for cohesive palette systems and consistent visual language.
+- [Gruvbox](https://github.com/morhetz/gruvbox) — inspiration for balanced syntax colors and dark/light theme design. Created by Pavel Pertsev.
+- [koda.nvim](https://github.com/oskarnurm/koda.nvim) — inspiration for minimalist theme design and focused Neovim integration. Created by Oskar Nurm.

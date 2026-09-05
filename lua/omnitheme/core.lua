@@ -9,38 +9,49 @@ function M.setup(palette)
 	local set = vim.api.nvim_set_hl
 
 	-- ============================================================================
-	-- Transparency
+	-- Background
 	-- ============================================================================
 
-	local transparent = vim.g.omnitheme_transparent == true
-	local background = transparent and "#000000" or palette.bg
+	-- Set this to true before loading the colorscheme to use a black background.
+	--
+	-- vim.g.omnitheme_transparent = true
+	--
+	-- Normal:
+	--   background_color = palette.bg
+	--
+	-- Transparent:
+	--   background_color = "#000000"
+	--
+	local use_transparent_background = vim.g.omnitheme_transparent == true
+	local background_color = use_transparent_background and "#000000" or palette.bg
+
 	-- ============================================================================
 	-- UI
 	-- ============================================================================
 
 	set(0, "Normal", {
 		fg = palette.fg,
-		bg = background,
+		bg = background_color,
 	})
 
 	set(0, "NormalNC", {
 		fg = palette.fg,
-		bg = background,
+		bg = background_color,
 	})
 
 	set(0, "NormalFloat", {
 		fg = palette.fg,
-		bg = background,
+		bg = background_color,
 	})
 
 	set(0, "FloatBorder", {
 		fg = palette.border2,
-		bg = background,
+		bg = background_color,
 	})
 
 	set(0, "FloatTitle", {
 		fg = palette.accent,
-		bg = background,
+		bg = background_color,
 		bold = true,
 	})
 
@@ -113,12 +124,12 @@ function M.setup(palette)
 
 	set(0, "SignColumn", {
 		fg = palette.dim,
-		bg = background,
+		bg = background_color,
 	})
 
 	set(0, "FoldColumn", {
 		fg = palette.dim,
-		bg = background,
+		bg = background_color,
 	})
 
 	set(0, "Folded", {
@@ -150,7 +161,7 @@ function M.setup(palette)
 	})
 
 	set(0, "TabLineFill", {
-		bg = background,
+		bg = background_color,
 	})
 
 	set(0, "TabLineSel", {
@@ -240,7 +251,7 @@ function M.setup(palette)
 	})
 
 	-- ============================================================================
-	-- Syntax
+	-- Vim Syntax
 	-- ============================================================================
 
 	set(0, "Comment", {
@@ -279,6 +290,7 @@ function M.setup(palette)
 
 	set(0, "Type", {
 		fg = palette.type,
+		bold = true,
 	})
 
 	set(0, "StorageClass", {
@@ -287,6 +299,7 @@ function M.setup(palette)
 
 	set(0, "Structure", {
 		fg = palette.type,
+		bold = true,
 	})
 
 	set(0, "Typedef", {
@@ -305,6 +318,7 @@ function M.setup(palette)
 
 	set(0, "Constant", {
 		fg = palette.constant,
+		bold = true,
 	})
 
 	set(0, "String", {
@@ -325,6 +339,7 @@ function M.setup(palette)
 
 	set(0, "Boolean", {
 		fg = palette.boolean,
+		bold = true,
 	})
 
 	set(0, "Operator", {
@@ -349,13 +364,17 @@ function M.setup(palette)
 	})
 
 	-- ============================================================================
-	-- Tree-sitter
+	-- Tree-sitter: Comments
 	-- ============================================================================
 
 	set(0, "@comment", {
 		fg = palette.muted,
 		italic = true,
 	})
+
+	-- ============================================================================
+	-- Tree-sitter: Keywords
+	-- ============================================================================
 
 	set(0, "@keyword", {
 		fg = palette.keyword,
@@ -377,8 +396,38 @@ function M.setup(palette)
 		bold = true,
 	})
 
+	set(0, "@keyword.import", {
+		fg = palette.keyword,
+		bold = true,
+	})
+
+	set(0, "@keyword.export", {
+		fg = palette.keyword,
+		bold = true,
+	})
+
+	set(0, "@keyword.conditional", {
+		fg = palette.keyword,
+		bold = true,
+	})
+
+	set(0, "@keyword.repeat", {
+		fg = palette.keyword,
+		bold = true,
+	})
+
+	set(0, "@keyword.exception", {
+		fg = palette.keyword,
+		bold = true,
+	})
+
+	-- ============================================================================
+	-- Tree-sitter: Types / Classes
+	-- ============================================================================
+
 	set(0, "@type", {
 		fg = palette.type,
+		bold = true,
 	})
 
 	set(0, "@type.builtin", {
@@ -390,12 +439,41 @@ function M.setup(palette)
 		bold = true,
 	})
 
+	set(0, "@type.qualifier", {
+		fg = palette.type,
+	})
+
+	set(0, "@type.parameter", {
+		fg = palette.type,
+	})
+
+	set(0, "@storageclass", {
+		fg = palette.type,
+	})
+
+	set(0, "@attribute", {
+		fg = palette.special,
+	})
+
+	set(0, "@constructor", {
+		fg = palette.type,
+		bold = true,
+	})
+
+	-- ============================================================================
+	-- Tree-sitter: Functions / Methods
+	-- ============================================================================
+
 	set(0, "@function", {
 		fg = palette.func,
 		bold = true,
 	})
 
 	set(0, "@function.call", {
+		fg = palette.func,
+	})
+
+	set(0, "@function.builtin", {
 		fg = palette.func,
 	})
 
@@ -410,15 +488,16 @@ function M.setup(palette)
 
 	set(0, "@method", {
 		fg = palette.func,
+		bold = true,
 	})
 
 	set(0, "@method.call", {
 		fg = palette.func,
 	})
 
-	set(0, "@constructor", {
-		fg = palette.func,
-	})
+	-- ============================================================================
+	-- Tree-sitter: Variables / Parameters / Properties
+	-- ============================================================================
 
 	set(0, "@variable", {
 		fg = palette.variable,
@@ -428,28 +507,58 @@ function M.setup(palette)
 		fg = palette.accent,
 	})
 
+	set(0, "@variable.parameter", {
+		fg = palette.parameter,
+		italic = true,
+	})
+
 	set(0, "@parameter", {
 		fg = palette.parameter,
+		italic = true,
+	})
+
+	set(0, "@variable.member", {
+		fg = palette.property,
 	})
 
 	set(0, "@field", {
-		fg = palette.variable,
+		fg = palette.property,
 	})
 
 	set(0, "@property", {
-		fg = palette.variable,
+		fg = palette.property,
 	})
+
+	-- ============================================================================
+	-- Tree-sitter: Constants
+	-- ============================================================================
 
 	set(0, "@constant", {
 		fg = palette.constant,
+		bold = true,
 	})
 
 	set(0, "@constant.builtin", {
 		fg = palette.constant,
+		bold = true,
 	})
+
+	set(0, "@constant.macro", {
+		fg = palette.constant,
+		bold = true,
+	})
+
+	-- ============================================================================
+	-- Tree-sitter: Strings
+	-- ============================================================================
 
 	set(0, "@string", {
 		fg = palette.string,
+	})
+
+	set(0, "@string.documentation", {
+		fg = palette.string,
+		italic = true,
 	})
 
 	set(0, "@string.escape", {
@@ -459,6 +568,22 @@ function M.setup(palette)
 	set(0, "@string.special", {
 		fg = palette.accent1,
 	})
+
+	set(0, "@string.regexp", {
+		fg = palette.special,
+	})
+
+	set(0, "@character", {
+		fg = palette.string,
+	})
+
+	set(0, "@character.special", {
+		fg = palette.special,
+	})
+
+	-- ============================================================================
+	-- Tree-sitter: Numbers / Booleans
+	-- ============================================================================
 
 	set(0, "@number", {
 		fg = palette.number,
@@ -470,7 +595,12 @@ function M.setup(palette)
 
 	set(0, "@boolean", {
 		fg = palette.boolean,
+		bold = true,
 	})
+
+	-- ============================================================================
+	-- Tree-sitter: Operators / Punctuation
+	-- ============================================================================
 
 	set(0, "@operator", {
 		fg = palette.operator,
@@ -488,20 +618,109 @@ function M.setup(palette)
 		fg = palette.punctuation,
 	})
 
+	set(0, "@punctuation.special", {
+		fg = palette.special,
+	})
+
+	-- ============================================================================
+	-- Tree-sitter: Namespace / Tags
+	-- ============================================================================
+
 	set(0, "@namespace", {
-		fg = palette.punctuation,
+		fg = palette.special,
+	})
+
+	set(0, "@module", {
+		fg = palette.special,
 	})
 
 	set(0, "@tag", {
 		fg = palette.keyword,
+		bold = true,
 	})
 
 	set(0, "@tag.attribute", {
-		fg = palette.variable,
+		fg = palette.property,
 	})
 
 	set(0, "@tag.delimiter", {
 		fg = palette.punctuation,
+	})
+
+	-- ============================================================================
+	-- LSP Semantic Tokens
+	--
+	-- These prevent LSP semantic highlighting from collapsing everything back
+	-- into generic colors after Tree-sitter has done its work.
+	-- ============================================================================
+
+	set(0, "@lsp.type.class", {
+		fg = palette.type,
+		bold = true,
+	})
+
+	set(0, "@lsp.type.struct", {
+		fg = palette.type,
+		bold = true,
+	})
+
+	set(0, "@lsp.type.enum", {
+		fg = palette.type,
+		bold = true,
+	})
+
+	set(0, "@lsp.type.interface", {
+		fg = palette.type,
+		bold = true,
+	})
+
+	set(0, "@lsp.type.type", {
+		fg = palette.type,
+	})
+
+	set(0, "@lsp.type.typeParameter", {
+		fg = palette.type,
+	})
+
+	set(0, "@lsp.type.function", {
+		fg = palette.func,
+		bold = true,
+	})
+
+	set(0, "@lsp.type.method", {
+		fg = palette.func,
+		bold = true,
+	})
+
+	set(0, "@lsp.type.parameter", {
+		fg = palette.parameter,
+		italic = true,
+	})
+
+	set(0, "@lsp.type.variable", {
+		fg = palette.variable,
+	})
+
+	set(0, "@lsp.type.property", {
+		fg = palette.property,
+	})
+
+	set(0, "@lsp.type.namespace", {
+		fg = palette.special,
+	})
+
+	set(0, "@lsp.type.enumMember", {
+		fg = palette.constant,
+		bold = true,
+	})
+
+	set(0, "@lsp.type.typeAlias", {
+		fg = palette.type,
+		bold = true,
+	})
+
+	set(0, "@lsp.type.decorator", {
+		fg = palette.special,
 	})
 
 	-- ============================================================================
@@ -542,18 +761,22 @@ function M.setup(palette)
 
 	set(0, "DiagnosticUnderlineError", {
 		undercurl = true,
+		sp = palette.error,
 	})
 
 	set(0, "DiagnosticUnderlineWarn", {
 		undercurl = true,
+		sp = palette.warning,
 	})
 
 	set(0, "DiagnosticUnderlineInfo", {
 		undercurl = true,
+		sp = palette.info,
 	})
 
 	set(0, "DiagnosticUnderlineHint", {
 		undercurl = true,
+		sp = palette.hint,
 	})
 
 	-- ============================================================================
